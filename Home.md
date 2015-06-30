@@ -2,15 +2,15 @@
 
 SlowHTTPTest is a highly configurable tool that simulates some Application Layer Denial of Service attacks. It works on majority of Linux platforms, OSX and Cygwin - a Unix-like environment and command-line interface for Microsoft Windows.
 
-It implements most common low-bandwidth Application Layer DoS attacks, such as **[slowloris](http://ha.ckers.org/slowloris/)**, **[Slow HTTP POST](http://www.darkreading.com/vulnerability-management/167901026/security/attacks-breaches/228000532/index.html)**, **[Slow Read attack](https://community.qualys.com/blogs/securitylabs/2012/01/05/slow-read)** (based on TCP persist timer exploit) by draining concurrent connections pool, as well as **[Apache Range Header attack](ApacheRangeTest.md)** by causing very significant memory and CPU usage on the server.
+It implements most common low-bandwidth Application Layer DoS attacks, such as **[slowloris](http://ha.ckers.org/slowloris/)**, **[Slow HTTP POST](http://www.darkreading.com/vulnerability-management/167901026/security/attacks-breaches/228000532/index.html)**, **[Slow Read attack](https://community.qualys.com/blogs/securitylabs/2012/01/05/slow-read)** (based on TCP persist timer exploit) by draining concurrent connections pool, as well as **[[Apache Range Header attack|ApacheRangeTest]]** by causing very significant memory and CPU usage on the server.
 
 
 Slowloris and Slow HTTP POST DoS attacks rely on the fact that the HTTP protocol, by design, requires requests to be completely received by the server before they are processed. If an HTTP request is not complete, or if the transfer rate is very low, the server keeps its resources busy waiting for the rest of the data. If the server keeps too many resources busy, this creates a denial of service. This tool is sending partial HTTP requests, trying to get denial of service from target HTTP server.
 
 
-[Slow Read DoS attack](SlowReadTest.md) aims the same resources as slowloris and slow POST, but instead of prolonging the request, it sends legitimate HTTP request and reads the response slowly.
+[[Slow Read DoS attack|SlowReadTest]] aims the same resources as slowloris and slow POST, but instead of prolonging the request, it sends legitimate HTTP request and reads the response slowly.
 
-[Installation and usage examples](InstallationAndUsage.md)
+[[Installation and usage examples|InstallationAndUsage]]
 
 [How I knocked down 30 servers using slowhttptest](http://blog.shekyan.com/2012/01/how-i-knocked-down-30-servers-from-one-laptop.html)
 
@@ -48,7 +48,7 @@ Released version 1.4 with poll() support, which means slowhttptest is not limite
 
 ## 28 December 2011 ##
 
-Released version 1.3 with [Slow Read Denial of Service attack](SlowReadTest.md) support.
+Released version 1.3 with [[Slow Read Denial of Service attack|SlowReadTest]] support.
 
 Check out the video with demonstration of the attack:
 
