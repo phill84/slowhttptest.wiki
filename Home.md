@@ -57,7 +57,7 @@ Check out the video with demonstration of the attack:
 
 ## 26 September 2011 ##
 
-Released version 1.2. The major new feature is the indicator of HTTP server's availability. Instead of refreshing the page in the browser to figure out if the web server is down, let slowhttptest to request the target web page every second and track the status in log messages and statistics files. [Installation and usage examples](InstallationAndUsage.md) page is updated with detailed description of how probe connection should be configured and used.
+Released version 1.2. The major new feature is the indicator of HTTP server's availability. Instead of refreshing the page in the browser to figure out if the web server is down, let slowhttptest to request the target web page every second and track the status in log messages and statistics files. [Installation and usage examples](InstallationAndUsage) page is updated with detailed description of how probe connection should be configured and used.
 
 Charts now show intervals when server was not available:
 
