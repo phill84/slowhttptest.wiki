@@ -1,11 +1,11 @@
-#How to run Slow Read test
+## How to run Slow Read test
 
-# Slow Read Denial of Service attack #
+### Slow Read Denial of Service attack #
 
 Idea is to send legitimate HTTP requests, and read responses slowly aiming to keep as many connections as possible in active state.
 
 
-# Details #
+### Details #
 
 Attack exploits the fact that most of modern web servers are not limiting the connection duration if there is a data flow going on, and with possiblity to prolong TCP connection virtually forever with zero or minimal data flow by manipulating TCP receive window size value, it is possible to acquire concurent connections pool of the application.
 Possibility to prolong TCP connection is described in several vulnerability reports: [MS09-048](http://www.microsoft.com/technet/security/Bulletin/MS09-048.mspx), [CVE-2008-4609](http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2008-4609), [CVE-2009-1925](http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2009-1925), [CVE-2009-1926](http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2009-1926).
@@ -21,7 +21,7 @@ For SSL connections, slow reading from receive buffer engages after SSL handshak
 
 [My write up](http://blog.shekyan.com/2012/01/are-you-ready-for-slow-reading.html) on the topic reveals even more details.
 
-# Example #
+### Example #
 
 Actual example of usage:
 ```
