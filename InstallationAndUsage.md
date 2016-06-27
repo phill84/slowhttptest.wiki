@@ -73,17 +73,20 @@ There is a Probe socket, which connects every second and takes a probe of web se
 
 Full list of configurable options is the following:
 
-|-a start|start value of ranges-specifier for range header test|
+|option|description|
 |:-------|:----------------------------------------------------|
+|-a start|start value of ranges-specifier for range header test|
 |-b bytes|limit of range-specifier for range header test|
 |-c number of connections|limited to 65539|
 |-d proxy host:port|for directing all traffic through web proxy|
 |-e proxy host:port|for directing only probe traffic through web proxy|
 |-H, B, R or X|specify to slow down in headers section or in message body, -R enables range test, -X enables slow read test|
+|-f content-type|value of Content-type header|
 |-g|generate statistics in CSV and HTML formats, pattern is slow\_xxx.csv/html, where xxx is the time and date|
 |-i seconds|interval between follow up data in seconds, per connection|
 |-k pipeline factor|number of times to repeat the request in the same connection for slow read test if server supports HTTP pipe-lining.|
 |-l seconds|test duration in seconds|
+|-m accept|value of Accept header|
 |-n seconds|interval between read operations from receive buffer|
 |-o file|custom output file path and/or name, effective if -g is specified|
 |-p seconds|timeout to wait for HTTP response on probe connection, after which server is considered inaccessible|
@@ -127,9 +130,11 @@ that contains graphically represented connections states and server availability
 
 CSV file can be used as data source for your favorite chart building tool, like MS Excel, iWork Numbers, or Google Docs.
 
-Last message you'll see is the exit status that hints for possible possible program termination reasons:
-|"Hit test time limit"|program reached the time limit specified with -l argument|
+Last message you'll see is the exit status that hints for possible program termination reasons:
+
+|error message|what it means|
 |:--------------------|:--------------------------------------------------------|
+|"Hit test time limit"|program reached the time limit specified with -l argument|
 |"No open connections left"|peer closed all connections|
 |"Cannot establish connection"|no connections were established during first N seconds of the test, where N is either value of -i argument, or 10, if not specified. This would happen if there is no route to host or remote peer is down|
 |"Connection refused"|remote peer doesn't accept connections (from you only? Use proxy to probe) on specified port|
