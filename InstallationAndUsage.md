@@ -1,6 +1,6 @@
 ## Installation ##
 
-The tool is distributed as portable package, so just download the latest tarball from [Downloads](http://code.google.com/p/slowhttptest/downloads/list) section, extract, configure, compile, and install:
+The tool is distributed as portable package, so just download the latest tarball from [Releases](https://github.com/shekyan/slowhttptest/releases) section, extract, configure, compile, and install:
 ```
 $ tar -xzvf slowhttptest-x.x.tar.gz
 
