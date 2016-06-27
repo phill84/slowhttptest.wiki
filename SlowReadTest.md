@@ -7,12 +7,13 @@ Idea is to send legitimate HTTP requests, and read responses slowly aiming to ke
 
 ### Details #
 
-Attack exploits the fact that most of modern web servers are not limiting the connection duration if there is a data flow going on, and with possiblity to prolong TCP connection virtually forever with zero or minimal data flow by manipulating TCP receive window size value, it is possible to acquire concurent connections pool of the application.
+Attack exploits the fact that most of modern web servers are not limiting the connection duration if there is a data flow going on, and with possibility to prolong TCP connection virtually forever with zero or minimal data flow by manipulating TCP receive window size value, it is possible to acquire concurrent connections pool of the application.
 Possibility to prolong TCP connection is described in several vulnerability reports: [MS09-048](http://www.microsoft.com/technet/security/Bulletin/MS09-048.mspx), [CVE-2008-4609](http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2008-4609), [CVE-2009-1925](http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2009-1925), [CVE-2009-1926](http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2009-1926).
 
 Prerequisites for the successful attack are:
 - victim server should accept connections with advertised window smaller than server socket send buffer, the smaller the better
-– attacker needs to request a resource that doesn't fit into server's socket send buffer, which is usually between 64K and 128K. To fill up server socket's send buffer for sure, consider using HTTP pipelining (-k argument of slowhttptest)
+
+- attacker needs to request a resource that doesn't fit into server's socket send buffer, which is usually between 64K and 128K. To fill up server socket's send buffer for sure, consider using HTTP pipelining (-k argument of slowhttptest)
 
 slowhttptest controls the incoming data rate by manipulating receive buffer size through SO\_RCVBUF socket option _and_ by varying reading rate from it by application.
 Note, that different operating systems might have different behavior. For example, OSX uses the value we set SO\_RCVBUF to in initial SYN packet, while Linux systems double this value (to allow space for bookkeeping overhead) when it is set using setsockopt. Minimum doubled value for Linux systems is 256 or the first value of /proc/sys/net/ipv4/tcp\_rmem, whichever is larger. Also, changing receive buffer size on OSX doesn't work if connecting to localhost.
